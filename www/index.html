@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,max-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NBS Studio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== TOP TOOLBAR ========== -->
+<div id="toolbar">
+  <button id="tbNew" title="New">＋</button>
+  <button id="tbOpen" title="Open">📂</button>
+  <button id="tbSave" title="Save">💾</button>
+  <button id="tbExport" title="Export Schematic">📦</button>
+  <span class="sep"></span>
+  <button id="tbCut" title="Cut">✂</button>
+  <button id="tbCopy" title="Copy">📋</button>
+  <button id="tbPaste" title="Paste">📌</button>
+  <button id="tbDelete" title="Delete">🗑</button>
+  <span class="sep"></span>
+  <button id="tbUndo" title="Undo">↩</button>
+  <button id="tbRedo" title="Redo">↪</button>
+  <span class="sep"></span>
+  <span class="tbLabel" id="tbTitle">Untitled</span>
+  <span style="flex:1"></span>
+  <button id="tbProps" title="Song Properties" style="font-size:11px">⚙</button>
+  <button id="tbMenu" title="Menu" style="font-size:11px">☰</button>
+  <span class="tbLabel">Tempo</span>
+  <button id="tbTempoDn">−</button>
+  <span class="tbVal" id="tbTempo">10.0</span>
+  <button id="tbTempoUp">+</button>
+</div>
+
+<!-- ========== MAIN AREA (layer panel + piano roll) ========== -->
+<div id="mainArea">
+  <div id="layerPanel"></div>
+  <div id="rollWrap" style="flex:1;overflow:hidden;position:relative">
+    <canvas id="pianoRoll"></canvas>
+  </div>
+</div>
+
+<!-- ========== TRANSPORT BAR ========== -->
+<div id="transport">
+  <button id="tbPlay" disabled>▶</button>
+  <button id="tbStop" disabled>⏹</button>
+  <div id="seekWrap">
+    <input type="range" id="seekBar" min="0" max="1000" value="0">
+  </div>
+  <span id="timeLabel">0:00 / 0:00</span>
+  <span class="sep"></span>
+  <span class="tbLabel">Vol</span>
+  <input type="range" id="volSlider" min="0" max="100" value="50" style="width:60px">
+  <span class="sep"></span>
+  <label class="tbLabel"><input type="checkbox" id="chkFollow" checked> Follow</label>
+</div>
+
+<!-- ========== NOTE PROPERTIES BAR ========== -->
+<div id="propBar">
+  <span class="tbLabel">Ins</span>
+  <select id="selInstrument"></select>
+  <span class="tbLabel">Key</span>
+  <input type="number" id="inpKey" value="45" min="0" max="87" style="width:40px">
+  <span class="tbLabel">Vel</span>
+  <input type="number" id="inpVel" value="100" min="0" max="200" style="width:40px">
+  <span class="tbLabel">Pan</span>
+  <input type="number" id="inpPan" value="100" min="0" max="200" style="width:40px">
+  <span class="tbLabel">Pitch</span>
+  <input type="number" id="inpPitch" value="0" min="-1200" max="1200" style="width:40px">
+  <button id="tbApplyProp">Apply</button>
+  <span style="flex:1"></span>
+  <span id="propInfo" style="color:#667;font-size:11px"></span>
+</div>
+
+<!-- ========== STATUS ========== -->
+<div id="statusBar"><span id="statusText">Tap ＋ to create or 📂 to open</span></div>
+
+<input type="file" id="fileInput" accept=".nbs" style="display:none">
+<div id="modalOverlay" style="display:none"></div>
+
+<script src="js/lang.js"></script>
+<script src="js/nbs-parser.js"></script>
+<script src="js/nbs-serializer.js"></script>
+<script src="js/midi-parser.js"></script>
+<script src="js/schematic-export.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

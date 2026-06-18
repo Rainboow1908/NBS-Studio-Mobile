@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.nbsplayer.app" version="1.0.5" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>NBS Studio</name>
+    <description>Minecraft Note Block Studio for Android</description>
+    <author email="nbsplayer@example.com">NBS Studio</author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#FFFFFF" /><preference name="Fullscreen" value="true" />
+    <preference name="Orientation" value="landscape" />
+    <preference name="KeepRunning" value="true" />
+    <icon src="res/icon.png" />
+    <platform name="android">
+        <icon density="mdpi" src="res/icon.png" />
+        <icon density="hdpi" src="res/icon.png" />
+        <icon density="xhdpi" src="res/icon.png" />
+        <icon density="xxhdpi" src="res/icon.png" />
+        <icon density="xxxhdpi" src="res/icon.png" />
+    </platform>
+</widget>
+
